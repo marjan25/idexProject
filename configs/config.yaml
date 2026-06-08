@@ -1,0 +1,30 @@
+# Configuration for Super Resolution Training
+
+# Data paths
+train_data_dir: "data/train"
+val_data_dir: "data/val"
+
+# Model parameters
+scale_factor: 4
+num_channels: 3
+num_filters: [64, 64, 32]
+
+# Training parameters
+batch_size: 16
+val_batch_size: 8
+epochs: 100
+learning_rate: 0.0001
+weight_decay: 0.0001
+use_charbonnier: true
+
+# Data loading
+num_workers: 4
+
+# Output
+output_dir: "outputs/experiment_1"
+
+# Checkpoint saving
+save_interval: 10
+
+# Optional: Resume training
+# resume_from: "outputs/experiment_1/checkpoints/checkpoint_epoch_50.pth"

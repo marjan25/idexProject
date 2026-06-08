@@ -1,0 +1,19 @@
+# Core dependencies
+torch>=1.9.0
+torchvision>=0.10.0
+
+# Image processing
+Pillow>=8.0.0
+numpy>=1.19.0
+scipy>=1.7.0
+
+# Training utilities
+tqdm>=4.62.0
+pyyaml>=5.4.0
+tensorboard>=2.6.0
+
+# Visualization
+matplotlib>=3.4.0
+
+# Optional: for enhanced performance
+# apex  # Uncomment if using NVIDIA Apex for mixed precision training

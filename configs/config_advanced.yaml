@@ -1,0 +1,53 @@
+# Advanced Configuration for Super Resolution - iDEX Challenge
+
+# Model selection: 'rcan' (recommended), 'edsr', or 'rrdb'
+model_name: "rcan"
+
+# Data paths
+train_data_dir: "data/train"
+val_data_dir: "data/val"
+
+# Model parameters
+scale_factor: 4
+num_channels: 3
+
+# RCAN-specific parameters (best for competition PSNR/SSIM)
+num_features: 64
+num_groups: 10
+num_blocks_per_group: 10
+reduction: 16
+
+# EDSR parameters (if using EDSR)
+# num_features: 256
+# num_blocks: 32
+
+# RRDB parameters (if using RRDB/ESRGAN)
+# num_features: 64
+# num_blocks: 23
+# growth_rate: 32
+
+# Training parameters
+batch_size: 8  # Reduced for larger advanced models
+val_batch_size: 4
+epochs: 150  # Extended for better convergence
+learning_rate: 0.0001
+weight_decay: 0.0001
+use_charbonnier: true  # Better perceptual quality
+
+# Data loading
+num_workers: 4
+
+# Output
+output_dir: "outputs/rcan_challenge"
+
+# Checkpoint saving
+save_interval: 5  # Save more frequently for competition
+
+# Validation frequency
+val_frequency: 1  # Validate every epoch
+
+# Early stopping
+early_stopping_patience: 20  # Stop if no improvement for 20 epochs
+
+# Optional: Resume training
+# resume_from: "outputs/rcan_challenge/checkpoints/checkpoint_epoch_50.pth"
